@@ -1,0 +1,15 @@
+@echo off
+chcp 65001 >nul
+:: Переходим в папку, в которой лежит этот bat-файл
+cd /d "%~dp0"
+
+set "gost=C:\Users\artem_think\OneDrive\documents\pandoc-markdown-to-docx-gost"
+
+for %%f in (*.md) do (
+    echo Конвертирую: "%%f" ...
+    pandoc "%%f" -o "%%~nf_ГОСТ.docx" --reference-doc="%gost%\reference.docx" --filter pandoc-crossref --lua-filter="%gost%\no-line.lua" --metadata-file="%gost%\crossref_config.yaml" --toc
+)
+
+echo.
+echo Готово!
+pause

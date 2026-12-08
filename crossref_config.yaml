@@ -1,0 +1,42 @@
+# Конфигурация локализации для pandoc-crossref
+# Используется как: pandoc ... --metadata-file=crossref_config.yaml
+# Нумерация рисунков/таблиц/формул — СКВОЗНАЯ (по стандарту МГТУ АК/ПС/РКТ, НЕ по главам).
+
+crossref:
+  # Отключаем нумерацию по главам -> рисунки/таблицы/формулы нумеруются 1,2,3... по всему документу
+  chapters: false
+  chapterDelim: "."
+  rangeDelim: "–"        # диапазон ссылок: рис. 1–3
+  pairDelim: ", "
+  lastDelim: " и "
+
+  # Префиксы (для подписей и перекрёстных ссылок)
+  figPrefix: "Рисунок"
+  figPrefixPlural: "Рисунки"
+  tblPrefix: "Таблица"
+  tblPrefixPlural: "Таблицы"
+  eqnPrefix: "Уравнение"
+  eqnPrefixPlural: "Уравнения"
+  secPrefix: "Раздел"
+  secPrefixPlural: "Разделы"
+
+  # Разделитель «номер — подпись» (по ГОСТ: «Рисунок 1 — Название»)
+  captionSeparator: " — "
+
+  # Заголовки авто-оглавлений (если используются)
+  lofTitle: "Список рисунков"
+  lotTitle: "Список таблиц"
+  tocTitle: "Содержание"
+
+  # Не нумеруем разделы автоматически (номера в заголовках проставляет автор вручную,
+  # чтобы не трогать не нумеруемые элементы: ВВЕДЕНИЕ, ЗАКЛЮЧЕНИЕ и т.п.)
+  autoSectionLabels: false
+  figureSectionLabels: false
+  tableSectionLabels: false
+  equationSectionLabels: false
+  numberSections: false
+
+# Заголовок автосодержания (pandoc variable)
+toc-title: "Содержание"
+lof-title: "Список рисунков"
+lot-title: "Список таблиц"
