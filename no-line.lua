@@ -1,26 +1,36 @@
 -- no-line.lua
--- Удаляет артефакты форматирования, которые часто генерируют LLM в Markdown:
---   * горизонтальные линии (--- / ***), превращающиеся в hr и дающие пустые страницы в Word;
---   * абзацы, состоящие только из пробелов/переводов строк.
--- Остальной текст не трогает.
 
 function HorizontalRule()
   return {}
 end
 
-function Para(elem)
-  -- удаляем абзацы без содержимого (пустые)
+local function is_empty(elem)
   if #elem.content == 0 then
-    return {}
+    return true
   end
-  -- удаляем абзацы, состоящие только из неразрывных/обычных пробелов
-  local text = ""
   for _, inl in ipairs(elem.content) do
     if inl.t == "Str" then
-      text = text .. inl.text
+      if inl.text:find("%S") then
+        return false -- есть не-пробельный текст
+      end
+    elseif inl.t == "Space" or inl.t == "SoftBreak" or inl.t == "LineBreak" then
+      -- пусто, игнорируем
+    else
+      return false -- Math, Emph, Strong, Link, Image и т.д. - это содержимое
     end
   end
-  if text:gsub("%s", "") == "" then
+  return true
+end
+
+function Para(elem)
+  if is_empty(elem) then
+    return {}
+  end
+  return elem
+end
+
+function Plain(elem)
+  if is_empty(elem) then
     return {}
   end
   return elem
